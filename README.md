@@ -22,6 +22,12 @@ plataforma, capturas de WhatsApp), crea una carpeta `assets/` y reemplaza los bl
 
 Doble clic en `index.html`. No hay build ni dependencias.
 
+## URL en producción
+
+**<https://cm.neobrandclub.com>**
+
+También responde en `communitymanager-cc.vercel.app` (URL interna de Vercel).
+
 ## Publicar cambios
 
 Ya está todo conectado: **GitHub → Vercel**, con deploy automático.
@@ -29,6 +35,7 @@ Ya está todo conectado: **GitHub → Vercel**, con deploy automático.
 - Repositorio: <https://github.com/sergiochala96-dotcom/communitymanager-cc>
 - Proyecto de Vercel: `communitymanager-cc` (equipo `neobrandclub`)
 - Rama de producción: `main`
+- DNS: `cm` CNAME → `cname.vercel-dns.com`, gestionado en Builderall
 
 Para publicar una actualización basta con hacer push: Vercel la despliega sola.
 
@@ -38,7 +45,13 @@ git add . && git commit -m "actualizo textos" && git push
 
 No hay build ni dependencias, así que el deploy tarda segundos.
 
-### Dominio propio
+## Píxel de Meta
 
-En Vercel → proyecto `communitymanager-cc` → **Settings → Domains** puedes apuntar
-un subdominio (por ejemplo `cm.neobrandclub.com`) al proyecto.
+ID `312253700926950`, en el `<head>` de `index.html`. Dispara **solo `PageView`**.
+
+Los eventos de compra (`InitiateCheckout`, `Purchase`) los disparan **Hotmart y Skool**
+con el mismo ID. No los añadas aquí: se duplicarían y ensuciarían la optimización.
+
+El dominio no necesita verificación aparte en Meta: `neobrandclub.com` ya está
+verificado y eso cubre sus subdominios. Un subdominio de `vercel.app` **no** se puede
+verificar, porque Meta exige nivel eTLD+1.
