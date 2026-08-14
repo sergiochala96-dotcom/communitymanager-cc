@@ -12,6 +12,40 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     PÍXEL DE META
+     👉 ÚNICO PASO: pega tu ID de píxel abajo (solo los números).
+     Lo encuentras en Meta Events Manager > Orígenes de datos.
+     Mientras diga PEGA_TU_PIXEL_ID el píxel queda DESACTIVADO
+     y no se carga nada de Facebook (la página no se rompe).
+     ============================================================ -->
+<script>
+  window.META_PIXEL_ID = 'PEGA_TU_PIXEL_ID';
+</script>
+<script>
+(function(){
+  var ID = window.META_PIXEL_ID;
+  // Si no hay un ID numérico válido, no cargamos nada.
+  if(!ID || !/^\d{10,20}$/.test(String(ID))){ window.__pixelOff = true; return; }
+
+  // Código base oficial de Meta
+  !function(f,b,e,v,n,t,s){
+    if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+  }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+  fbq('init', String(ID));
+  fbq('track', 'PageView');
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+  src="https://www.facebook.com/tr?id=PEGA_TU_PIXEL_ID&ev=PageView&noscript=1"></noscript>
+<!-- ================= FIN PÍXEL DE META ================= -->
+
 <style>
 /* ============ TOKENS: PALETA AZUL / BLANCO ============ */
 :root{
@@ -902,6 +936,47 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:18px}
       if(dt.open) all.forEach(function(o){ if(o!==dt) o.open=false; });
     });
   });
+})();
+</script>
+
+<!-- 5) Eventos del píxel de Meta.
+        Registra InitiateCheckout cuando alguien pulsa un botón de compra.
+        Esto es lo que permite optimizar campañas por "inicio de compra"
+        y construir públicos similares. Si el píxel está desactivado,
+        este bloque no hace nada. -->
+<script>
+(function(){
+  if(window.__pixelOff || typeof fbq!=='function') return;
+
+  var botones=[].slice.call(document.querySelectorAll('a[href*="pay.hotmart.com"]'));
+  botones.forEach(function(a){
+    a.addEventListener('click',function(){
+      try{
+        fbq('track','InitiateCheckout',{
+          content_name:'Curso Community Manager en 15 Dias',
+          content_category:'curso',
+          value:47.00,
+          currency:'USD'
+        });
+      }catch(e){/* nunca bloqueamos la ida al checkout */}
+    });
+  });
+
+  // Interés real: ha llegado al bloque de precio.
+  var oferta=document.getElementById('inscribirme');
+  if(oferta && 'IntersectionObserver' in window){
+    var visto=false;
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if(e.isIntersecting && !visto){
+          visto=true;
+          try{ fbq('track','ViewContent',{content_name:'Bloque de precio'}); }catch(err){}
+          io.disconnect();
+        }
+      });
+    },{threshold:.5});
+    io.observe(oferta);
+  }
 })();
 </script>
 </body>
