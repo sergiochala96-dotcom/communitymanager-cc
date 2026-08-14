@@ -9,9 +9,12 @@
 <meta property="og:description" content="De cero a Community Manager profesional en 15 días. Con IA, plantillas, certificado y clases en vivo.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💙</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Tipografía alojada en nuestro propio dominio.
+     Antes venía de fonts.googleapis.com + fonts.gstatic.com: dos dominios
+     externos que bloqueaban el dibujado ~1 segundo en móvil. Ahora es un
+     único archivo variable (26 KB) servido desde el mismo servidor,
+     precargado para que llegue antes del primer pintado. -->
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- ============================================================
      PÍXEL DE META — solo PageView.
@@ -45,6 +48,18 @@
 <!-- ================= FIN PÍXEL DE META ================= -->
 
 <style>
+/* ============ TIPOGRAFÍA PROPIA ============
+   Fuente variable: un solo archivo cubre los pesos 400-800.
+   swap = el texto nunca queda invisible esperando la fuente. */
+@font-face{
+  font-family:'Plus Jakarta Sans';
+  src:url('/assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  font-weight:400 800;
+  font-style:normal;
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 /* ============ TOKENS: PALETA AZUL / BLANCO ============ */
 :root{
   --navy-900:#061B3A;
